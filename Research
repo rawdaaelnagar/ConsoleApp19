@@ -1,0 +1,62 @@
+using System;
+using System.Collections.Generic;
+
+class Program1
+{
+    static void Main()
+    {
+        Console.WriteLine("Enter numbers separated by spaces:");
+        string input = Console.ReadLine();
+        string[] parts = input.Split(' ');
+
+        List<int> numbers = new List<int>();
+
+        for (int i = 0; i < parts.Length; i++)
+        {
+            int num = int.Parse(parts[i]);
+            for (int j = 0; j < numbers.Count; j++)
+            {
+                if (numbers[j] == num)
+                {
+                    throw new Exception("Duplicate number found: " + num);
+                }
+            }
+            numbers.Add(num);
+        }
+
+        Console.WriteLine("Numbers are unique.");
+    }
+}
+
+class Program2
+{
+    static void Main()
+    {
+        Console.WriteLine("Enter a word:");
+        string text = Console.ReadLine();
+
+        CheckVowels(text);
+
+        Console.WriteLine("The string contains vowels.");
+    }
+
+    static void CheckVowels(string str)
+    {
+        string vowels = "aeiouAEIOU";
+        bool hasVowel = false;
+
+        for (int i = 0; i < str.Length; i++)
+        {
+            if (vowels.IndexOf(str[i]) != -1)
+            {
+                hasVowel = true;
+                break;
+            }
+        }
+
+        if (!hasVowel)
+        {
+            throw new Exception("The string does not contain any vowels.");
+        }
+    }
+}
